@@ -830,8 +830,8 @@ export class Markdown implements Component {
 		const lines = wrapTextWithAnsi(text, Math.max(1, maxWidth));
 		return lines.map((line, index) => {
 			// Reset middle lines, then restore the surrounding style before padding and borders.
-			const foregroundReset = index < lines.length - 1 ? "\x1b[39m" : "";
-			return `${line}${foregroundReset}${stylePrefix}`;
+			const styleReset = index < lines.length - 1 ? "\x1b[22;23;24;25;27;28;29;39m" : "";
+			return `${line}${styleReset}${stylePrefix}`;
 		});
 	}
 
